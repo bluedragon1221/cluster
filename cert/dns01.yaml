@@ -1,0 +1,24 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-porkbun
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-porkbun-account-key
+    solvers:
+      - selector:
+          dnsZones:
+            - "williamsfam.us.com"
+        dns01:
+          webhook:
+            groupName: acme.example.com
+            solverName: porkbun
+            config:
+              apiKeySecretRef:
+                name: porkbun-api-credentials
+                key: api-key
+              secretKeySecretRef:
+                name: porkbun-api-credentials
+                key: secret-key
