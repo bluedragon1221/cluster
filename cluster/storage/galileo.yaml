@@ -1,0 +1,22 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: galileo-pool
+provisioner: zfs.csi.openebs.io
+parameters:
+  poolname: galileo/k8s
+  fstype: zfs
+  compression: zstd
+  recordsize: "128k"
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+allowedTopologies:
+  - matchLabelExpressions: [{"key": "storage-tier", "values": ["hdd"]}]
+---
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: openebs-zfs-snapclass
+driver: zfs.csi.openebs.io
+deletionPolicy: Delete

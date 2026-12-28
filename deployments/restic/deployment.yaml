@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: restic-rest-server
+  namespace: restic
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: restic-rest-server
+  template:
+    metadata:
+      labels:
+        app: restic-rest-server
+    spec:
+      replicas: 1
+      strategy:
+        type: Recreate
+      nodeSelector:
+        storage-tier: hdd
+      containers:
+        - name: restic-rest-server
+          image: restic/rest-server:latest
+          args:
+            - --path
+            - /data
+            - --no-auth
+          ports:
+            - containerPort: 8000
+              name: http
+          volumeMounts:
+            - name: restic-data
+              mountPath: /data
+      volumes:
+        - name: restic-data
+          persistentVolumeClaim:
+            claimName: restic-zfs-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: restic
+  namespace: restic
+spec:
+  selector:
+    app: restic-rest-server
+  ports:
+    - port: 80
+      targetPort: 8000
+      name: http
+
+# `rest:http://restic.restic.svc.cluster.local/pv_name`

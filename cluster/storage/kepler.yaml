@@ -1,0 +1,22 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: kepler-pool
+provisioner: local.csi.openebs.io
+parameters:
+  storage: lvm
+  volgroup: "TODO vg name here"
+  thinProvision: "yes"
+  fsType: "ext4"
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+reclaimPolicy: Delete
+allowedTopologies:
+  - matchLabelExpressions: [{"key": "storage-tier", "values": ["ssd"]}]
+---
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: openebs-lvm-snapclass
+driver: local.csi.openebs.io
+deletionPolicy: Delete
