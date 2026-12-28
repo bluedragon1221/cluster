@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: forgejo-postgres-data
+  namespace: forgejo
+  labels:
+    backup: volsync
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: kepler-pool
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: forgejo-postgres-backup
+  namespace: forgejo
+spec:
+  sourcePVC: forgejo-postgres-data
+  trigger:
+    schedule: "20 */12 * * *" # 20 minutes after the main config one
+  restic:
+    copyMethod: Snapshot
+    volumeSnapshotClassName: openebs-lvm-snapclass
+    repository: forgejo-restic-secret
+    storageClassName: kepler-pool
+    retain:
+      daily: 14
+      monthly: 6
