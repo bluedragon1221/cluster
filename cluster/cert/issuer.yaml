@@ -10,8 +10,7 @@ spec:
       name: letsencrypt-porkbun-account-key
     solvers:
       - selector:
-          dnsZones:
-            - "williamsfam.us.com"
+          dnsZones: ["williamsfam.us.com"]
         dns01:
           webhook:
             groupName: acme.nisipeanu.com
