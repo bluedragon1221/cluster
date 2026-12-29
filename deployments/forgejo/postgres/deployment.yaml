@@ -16,7 +16,7 @@ spec:
         app: forgejo-postgres
     spec:
       nodeSelector:
-        storage-tier: ssd
+        is-ssd: "true"
       containers:
         - name: postgres
           image: postgres:17-alpine

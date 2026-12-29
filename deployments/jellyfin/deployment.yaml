@@ -16,7 +16,7 @@ spec:
         app: jellyfin
     spec:
       nodeSelector:
-        storage-tier: hdd
+        is-hdd: "true"
       securityContext:
         fsGroup: 1000
       containers:

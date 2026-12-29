@@ -5,14 +5,14 @@ metadata:
 provisioner: local.csi.openebs.io
 parameters:
   storage: lvm
-  volgroup: "TODO vg name here"
+  volgroup: "kepler-vg"
   thinProvision: "yes"
   fsType: "ext4"
 volumeBindingMode: WaitForFirstConsumer
 allowVolumeExpansion: true
 reclaimPolicy: Delete
 allowedTopologies:
-  - matchLabelExpressions: [{"key": "storage-tier", "values": ["ssd"]}]
+  - matchLabelExpressions: [{"key": "is-ssd", "values": ["true"]}]
 ---
 apiVersion: snapshot.storage.k8s.io/v1
 kind: VolumeSnapshotClass

@@ -17,7 +17,7 @@ spec:
       strategy:
         type: Recreate
       nodeSelector:
-        storage-tier: hdd
+        is-hdd: "true"
       containers:
         - name: restic-rest-server
           image: restic/rest-server:latest

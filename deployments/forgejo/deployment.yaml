@@ -16,7 +16,7 @@ spec:
         app: forgejo
     spec:
       nodeSelector:
-        storage-tier: hdd
+        is-hdd: "true"
       containers:
         - name: forgejo
           image: codeberg.org/forgejo/forgejo:latest
